@@ -4,8 +4,10 @@ import { X, Plus, Edit, Trash2, Upload } from 'lucide-react';
 import { BackButton } from './BackButton';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { milestoneService, Milestone, imageService } from '../lib/database-supabase';
+import { useAuth } from '../contexts/AuthContext';
 
 export function OurStoryTimeline({ onBack }: { onBack: () => void }) {
+  const { currentUser } = useAuth();
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [selectedMilestone, setSelectedMilestone] = useState<Milestone | null>(null);
   const [isAdding, setIsAdding] = useState(false);
@@ -68,6 +70,7 @@ export function OurStoryTimeline({ onBack }: { onBack: () => void }) {
       await milestoneService.create({
         ...formData,
         image: imageUrl,
+        user_id: currentUser || undefined,
       });
 
       setIsAdding(false);
